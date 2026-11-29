@@ -37,12 +37,14 @@ class Handler(BaseHTTPRequestHandler):
             try: self.wfile.write(body)
             except (BrokenPipeError,ConnectionResetError): pass
     def do_GET(self):
+        # Match only the exact path; query parameters are never used for routing or authentication.
+        path=self.path.partition("?")[0]
         # Render health probes may use an internal host; only this fixed non-sensitive endpoint is exempt.
-        if self.path=="/_health":
+        if path=="/_health":
             return self.reply(200,b'{"status":"ok","mode":"synthetic-read-only"}',"application/json")
         if self.headers.get_all("Host")!=[HOST]: return self.reply(400,b"Invalid host")
-        if self.path=="/robots.txt": return self.reply(200,b"User-agent: *\nDisallow: /\n")
-        if self.path!="/": return self.reply(404,b"Not found")
+        if path=="/robots.txt": return self.reply(200,b"User-agent: *\nDisallow: /\n")
+        if path!="/": return self.reply(404,b"Not found")
         values=self.headers.get_all("Authorization") or []
         valid=False
         if len(values)==1 and len(values[0])<=512 and values[0].startswith("Basic "):
