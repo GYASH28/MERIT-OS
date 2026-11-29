@@ -1,0 +1,9 @@
+# MeritOS v0.7.0 / Phase 07A
+
+Approved five-page visual reference is the design baseline: warm ivory, plum, serif titles, landscape headers, compact navigation and soft cards. The existing application has been extended, not replaced. Home, project overview, four-step work registration, split receipt vault, contribution graph/timeline, scoped search and reviewer case layouts use the existing API. Registered claims are not verified authorship. No fictional merit scores copied from the designs.
+
+Local backup/restore utility checks SQLite integrity and foreign keys, stored signature and payload digests, preserves the signing identity, rejects altered backups and refuses overwriting a destination. Synthetic-only, offline, unencrypted; not a production backup system.
+
+Validation: 65 cumulative unit tests passed (61 earlier + 4 backup), HTTP smoke, Python and JS checks. Offline Chromium preview tests passed home, project, graph, timeline, receipt filtering, four-stage registration, blocked final write, scoped search, passport, protection and assigned case view, mobile home overflow, no JS exceptions or HTTP requests. Live localhost browser navigation remains blocked by administrator policy. Screenshots reflect the offline snapshot, not live E2E.
+
+Pending: exact 3-pane review layout, persistent drafts, multi-file attachments, notification workflows, full accessibility, live integrations, semantic AI, PostgreSQL, SSO/MFA, secure staging and production gates. Not safe for actual employee data. The cumulative archive and standalone read-only synthetic preview were delivered separately. No private source, database or signing keys committed to this public repository.
