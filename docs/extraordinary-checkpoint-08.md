@@ -1,0 +1,9 @@
+# Project Extraordinary / Checkpoint 08 — v1.0.7
+
+Cumulative checkpoint 07 extension. Local evidence metadata API now supports limit 1–200 (default 200), offset 0–10000, deterministic ordering, and a single SQL statement selecting each version's latest state. Existing default response and project/session authorization preserved. No UI paging controls yet.
+
+Experimental PostgreSQL metadata and claim readers use session-derived project scope, tenant-qualified joins, bounded pagination, own-claim default, explicit project-wide claim selection, bound parameters and narrow column privileges. No raw payload, signed receipt, confidential case or escalation grants. Source claims read directly, no projection refresh; claim output is not yet graph API-compatible. DB-level fixture tests include repeated IDs across tenants, revoked/expired scope, forged context, latest state and privilege checks. Driver rehearsal and CI steps added to source archive.
+
+138 local tests passed across 18 isolated modules (130 prior + eight new); both HTTP smoke suites, Python compilation, base-schema comparison, CI YAML parse and archive integrity passed. PostgreSQL server/client/driver unavailable; SQL/driver integration tests NOT executed. No production activation or actual PostgreSQL isolation claim. No paid resources or deployment changes. Existing v1.0.4 protected preview retained. Complete v1.0.7 archive delivered separately; public repo holds non-sensitive docs and gateway only.
+
+Next gate: run the actual database rehearsal, separate confidential case access, implement scoped writes, private persistent staging, durable storage and identity. Offset pagination is not a stable snapshot across requests.
