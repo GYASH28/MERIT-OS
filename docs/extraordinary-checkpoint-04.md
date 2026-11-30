@@ -1,0 +1,11 @@
+# Project Extraordinary / checkpoint 04 — v1.0.3
+
+Cumulative checkpoint 03 extension. Migration 011 adds private inbox read markers and append-only case follow-ups/responses. Selective passport export validates current own claims and returns only role counts with optional display name; printable HTML and JSON are available in the local app. No raw work, project names, dates, receipts or colleague identities. Not a certificate of authorship or approval for external sharing.
+
+Action Inbox supports private read/unread without resolving underlying actions. Case follow-up routes to the currently eligible assigned independent reviewer only, at the active review stage, with bounded requests, idempotency and terminal response history. Reviewer may acknowledge or indicate need for independent support. No automatic escalation or reassignment, external delivery, deadlines or retaliation investigation.
+
+115 cumulative automated tests passed; local HTTP and targeted offline Chromium checks passed (360/768/1440px, no observed external requests or JS errors). Earlier run of 114 tests preceded final eligibility test. SQLite read-only preflight checks integrity, foreign keys, table/column layout and counts; fresh 43-table synthetic database passed and schema drift rejected. PostgreSQL runtime migration not implemented or tested. Render reports no existing Postgres instances in this workspace; no new paid services created.
+
+Render reports deployment dep-dc6oaqlg1s2s73d89hj0 live at https://meritos-review.onrender.com/; snapshot SHA-256 4e6859ba98dd43602a0f188369e59b7f3e9ce74d23d661b023829bc731c38b09. Same protected service and credentials; prior deployment dep-dc6o4anf3r2c73amod40 is rollback reference. Independent authenticated remote browser testing remains unverified. Executable source and preview delivered separately. Public repository contains non-sensitive documentation and generic hosting gateway only.
+
+Remaining: actual PostgreSQL migration, private writable cloud staging, enterprise identity/storage/keys/scanner, authorized live providers and model, independent case escalation and notifications, privacy-approved external exports, accessibility/security/operational verification. No production or real employee data use.
